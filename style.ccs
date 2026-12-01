@@ -1,0 +1,68 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+.compare {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* After-billedet klippes */
+.after {
+  clip-path: inset(0 50% 0 0);
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 100%;
+  background: #fff;
+  transform: translateX(-1px);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+}
+
+/* Fælles for trekanter */
+.slider::before,
+.slider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  transform: translateY(-50%);
+}
+
+/* ◀ Venstre trekant – tydeligt til venstre */
+.slider::before {
+  right: 6px;                 /* 👈 flyttet VÆK fra linjen */
+  border-right: 8px solid #fff;
+}
+
+/* ▶ Højre trekant – tydeligt til højre */
+.slider::after {
+  left: 6px;                  /* 👈 flyttet VÆK fra linjen */
+  border-left: 8px solid #fff;
+}
